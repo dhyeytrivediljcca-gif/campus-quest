@@ -1,0 +1,52 @@
+project_id = "campus-quest"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[functions.register-player]
+verify_jwt = false
+
+[functions.get-game-state]
+verify_jwt = false
+
+[functions.submit-answer]
+verify_jwt = false
+
+[functions.verify-clue]
+verify_jwt = false
+
+[functions.complete-hunt]
+verify_jwt = false
+
+[functions.get-leaderboard]
+verify_jwt = false
+
+[functions.admin-manage-students]
+verify_jwt = false
+
+[functions.admin-manage-questions]
+verify_jwt = false
+
+[functions.admin-manage-checkpoints]
+verify_jwt = false
+
+[functions.admin-manage-stages]
+verify_jwt = false
+
+[functions.admin-get-analytics]
+verify_jwt = false
+
+[functions.admin-manage-settings]
+verify_jwt = false
+
+[functions.admin-get-activity-logs]
+verify_jwt = false
