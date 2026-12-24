@@ -19,6 +19,8 @@
 --       and replace these dummy questions & codes with real ones!
 -- ============================================================================
 
+SET search_path = public, extensions;
+
 DO $$
 DECLARE
   v_q1 uuid := '11111111-1111-4111-8111-000000000001';
@@ -88,18 +90,18 @@ BEGIN
     ),
     (
       v_q3,
-      'Beyond the Two 90° Turns',
-      'Climb the Central Staircase, take two consecutive 90-degree turns on the mid-landing, climb the Second Staircase into the elevated Inner Corridor. Which computer lab sits first on your left?',
+      'Upstairs Right Wing Lab',
+      'Climb the Main Staircase to the First Floor and turn toward the upper-right wing beside the secondary staircase. Which computer lab is there?',
       '["lab 18", "lab18", "18"]'::jsonb,
-      'Look at the left-hand side of the elevated Inner Corridor on the map.',
+      'Check the upper-right corner of the First Floor map.',
       'medium', true, true
     ),
     (
       v_q4,
       'The Final Treasure Room',
-      'Across from the labs in the Inner Corridor, past the Staff Room and Classes 15 and 16, stands the last classroom on the right. Name it to reveal the final treasure!',
+      'On the First Floor, right beside the Main Arrival Staircase on the upper-left corner, stands a classroom. Name it to reveal the final treasure!',
       '["class 17", "class17", "17"]'::jsonb,
-      'Check the farthest classroom on the right-hand side of the Inner Corridor.',
+      'Look at the upper-left corner of the First Floor map beside the arrival landing.',
       'medium', true, true
     );
 
@@ -109,33 +111,33 @@ BEGIN
   ) VALUES
     (
       v_c1,
-      'Library — Left Corner',
-      'Ground Floor left-hand corner Library entrance desk.',
+      'Library — Upper Left',
+      'Ground Floor upper-left corner Library desk.',
       'ground',
-      '{"x": 2.4, "y": 14.5, "roomId": "gf-library"}'::jsonb,
-      'Walk from the main foyer toward the left-hand corner Library entrance and locate the paper chit near the notice board.',
+      '{"x": 3.1, "y": 3.0, "roomId": "gf-library"}'::jsonb,
+      'Walk from the Main Entrance past the Central Open Area toward the upper-left Library.',
       encode(digest('campus-quest-ljcca-2026-default-pepper-change-in-prod:clue:TEST-LIB-101', 'sha256'), 'hex'),
       'TE********01',
       true
     ),
     (
       v_c2,
-      'IGNOU Office — Right Wing',
-      'Ground Floor right-hand side outside the IGNOU Office.',
+      'Right Wing Office — Ground Floor',
+      'Ground Floor right-hand side room directly below Staff Room.',
       'ground',
-      '{"x": 16.0, "y": 4.4, "roomId": "gf-ignou-office"}'::jsonb,
-      'Cross the Large Open Space toward the right-hand side IGNOU Office window.',
+      '{"x": 16.85, "y": 5.7, "roomId": "gf-right-room-2"}'::jsonb,
+      'Cross the Central Open Area toward the middle room on the right wing.',
       encode(digest('campus-quest-ljcca-2026-default-pepper-change-in-prod:clue:TEST-IGN-202', 'sha256'), 'hex'),
       'TE********02',
       true
     ),
     (
       v_c3,
-      'Lab 18 — Elevated Inner Corridor',
-      'Inner Corridor left-hand side outside Computer Lab 18.',
-      'ground',
-      '{"x": 6.4, "y": 10.2, "roomId": "gf-lab-18"}'::jsonb,
-      'Take the Central Staircase up, make two 90-degree turns on the landing, climb the Second Staircase, and enter Lab 18 wing.',
+      'Lab 18 — First Floor Upper Right',
+      'First Floor upper-right wing beside the secondary staircase.',
+      'first',
+      '{"x": 16.8, "y": 2.62, "roomId": "ff-lab-18"}'::jsonb,
+      'Climb the Main Staircase to the First Floor arrival landing and walk right to Lab 18.',
       encode(digest('campus-quest-ljcca-2026-default-pepper-change-in-prod:clue:TEST-L18-303', 'sha256'), 'hex'),
       'TE********03',
       true
@@ -143,10 +145,10 @@ BEGIN
     (
       v_c4,
       'Class 17 — Final Treasure',
-      'Inner Corridor right-hand side at Classroom 17.',
-      'ground',
-      '{"x": 11.9, "y": 14.42, "roomId": "gf-class-17"}'::jsonb,
-      'Walk past Staff Room, Class 15, and Class 16 down the Inner Corridor to reach Class 17.',
+      'First Floor upper-left corner beside the arrival staircase.',
+      'first',
+      '{"x": 3.05, "y": 2.35, "roomId": "ff-class-17"}'::jsonb,
+      'From the First Floor arrival landing, turn left directly into Class 17.',
       encode(digest('campus-quest-ljcca-2026-default-pepper-change-in-prod:clue:TEST-C17-404', 'sha256'), 'hex'),
       'TE********04',
       true
